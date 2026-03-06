@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+discount_approval.access_multi_approval_level,access_multi_approval_level,discount_approval.model_multi_approval_level,base.group_user,1,1,1,1
+discount_approval.access_multi_approval_config,access_multi_approval_config,discount_approval.model_multi_approval_config,base.group_user,1,1,1,1
+discount_approval.access_sale_order_approval_line,access_sale_order_approval_line,discount_approval.model_sale_order_approval_line,base.group_user,1,1,1,1
+discount_approval.access_sale_order_reject_wizard,access_sale_order_reject_wizard,discount_approval.model_sale_order_reject_wizard,base.group_user,1,1,1,1

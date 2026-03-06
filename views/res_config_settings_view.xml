@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_discount_approval" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.discount.approval</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='discount_sale_order_lines']" position="inside">
+                <div class="mt16" invisible="group_discount_per_so_line == False">
+                    <field name="discount_type"/>
+                </div>
+
+                <label for="discount_amount"
+                    string="Discount Limit"
+                    invisible="discount_type != 'amount'"/>
+                <field name="discount_amount"
+                    invisible="discount_type != 'amount'"
+                    widget="monetary"
+                    nolabel="1"/>
+
+                <label for="discount_percentage"
+                    string="Discount Limit"
+                    invisible="discount_type != 'percent'"/>
+                <field name="discount_percentage"
+                    invisible="discount_type != 'percent'"
+                    widget="percentage"
+                    nolabel="1"/>
+
+                <div class="text-muted">
+                    Require approval when discount exceeds limit
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
