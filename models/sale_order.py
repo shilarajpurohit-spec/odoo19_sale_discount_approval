@@ -32,6 +32,19 @@ class SaleOrder(models.Model):
         default=False,
         readonly=True
     )
+    discount_amount = fields.Float(
+        string="Discount Amount",
+        compute="_compute_discount_amount",
+        store=True
+    )
+
+    @api.depends('order_line.price_unit','order_line.product_uom_qty','order_line.discount')
+    def _compute_discount_amount(self):
+        for order in self:
+            order.discount_amount = sum(
+                line.price_unit * line.product_uom_qty * line.discount / 100
+                for line in order.order_line
+            )
 
     def _compute_is_current_approver(self):
         for order in self:
