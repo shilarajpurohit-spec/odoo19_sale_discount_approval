@@ -1,9 +1,14 @@
 <odoo>
+    <record id="action_discount_dashboard" model="ir.actions.client">
+        <field name="name">Discount Dashboard</field>
+        <field name="tag">discount_dashboard</field>
+    </record>
 
-    <menuitem id="menu_sale_discount_report"
-              name="Discount Analysis"
-              parent="sale.menu_sale_report"
-              action="action_sale_discount_report"
-              sequence="25"/>
-
+    <menuitem 
+        id="menu_discount_dashboard"
+        name="Discount Dashboard"
+        parent="sale.sale_menu_root"
+        action="action_discount_dashboard"
+        sequence="20"
+    />
 </odoo>

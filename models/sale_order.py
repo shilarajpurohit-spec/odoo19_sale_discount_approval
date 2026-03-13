@@ -41,10 +41,11 @@ class SaleOrder(models.Model):
     @api.depends('order_line.price_unit','order_line.product_uom_qty','order_line.discount')
     def _compute_discount_amount(self):
         for order in self:
-            order.discount_amount = sum(
-                line.price_unit * line.product_uom_qty * line.discount / 100
-                for line in order.order_line
-            )
+            total_before_discount = sum(line.price_unit * line.product_uom_qty
+                for line in order.order_line if line.price_unit > 0 )
+            total_after_discount = order.amount_untaxed
+
+            order.discount_amount = total_before_discount - total_after_discount
 
     def _compute_is_current_approver(self):
         for order in self:
@@ -77,17 +78,11 @@ class SaleOrder(models.Model):
 
         percent_limit = float(config.get_param('sale.discount_limit_percent') or 0)
         amount_limit = float(config.get_param('sale.discount_limit_amount') or 0)
-        
-        total_before_discount = sum(line.price_unit * line.product_uom_qty
-            for line in self.order_line if line.price_unit > 0)
-
-        total_after_discount = self.amount_untaxed
-        discount_amount = total_before_discount - total_after_discount
 
         if dtype == 'amount':
-            return discount_amount > amount_limit
-        if dtype == 'percent' and total_before_discount:
-            discount_percent = (discount_amount / total_before_discount) * 100
+            return self.discount_amount > amount_limit
+        if dtype == 'percent' and self.amount_untaxed:
+            discount_percent = (self.discount_amount / (self.amount_untaxed + self.discount_amount)) * 100
             return discount_percent > percent_limit
         return False
 

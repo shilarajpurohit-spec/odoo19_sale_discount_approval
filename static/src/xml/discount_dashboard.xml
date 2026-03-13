@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<template>
+
+    <t t-name="discount_dashboard_template">
+        <div class="o_discount_dashboard container py-4">
+
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold text-primary">
+                    <i class="fa fa-line-chart me-2"/> Discount Dashboard
+                </h2>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="btn-group mb-4 shadow-sm overflow-hidden">
+
+                <button t-on-click="onDailyClick"
+                        t-att-class="state.period === 'daily' ? 'btn btn-primary px-4' : 'btn btn-outline-primary px-4'">
+                    Daily
+                </button>
+
+                <button t-on-click="onWeeklyClick"
+                        t-att-class="state.period === 'weekly' ? 'btn btn-primary px-4' : 'btn btn-outline-primary px-4'">
+                    Weekly
+                </button>
+
+                <button t-on-click="onMonthlyClick"
+                        t-att-class="state.period === 'monthly' ? 'btn btn-primary px-4' : 'btn btn-outline-primary px-4'">
+                    Monthly
+                </button>
+
+                <button t-on-click="onRangeClick"
+                        t-att-class="state.period === 'range' ? 'btn btn-primary px-4' : 'btn btn-outline-primary px-4'">
+                    Range
+                </button>
+
+            </div>
+
+           <!-- Date Range Overlay Popup -->
+            <t t-if="state.showRange">
+                <div class="custom-overlay">
+                    <div class="custom-popup shadow-lg rounded-4 p-4">
+                        <h5 class="mb-3 fw-bold">Select Date Range</h5>
+                        <div class="mb-3">
+                            <label class="fw-semibold">From Date</label>
+                            <input type="date" name="dateFrom" class="form-control" t-model="state.date_from"/>
+                        </div>
+                        <div class="mb-3">
+                            <label class="fw-semibold">To Date</label>
+                            <input type="date" name="dateTo" class="form-control" t-model="state.date_to"/>
+                        </div>
+                        <div class="text-end mt-4">
+                            <button class="btn btn-secondary me-2" t-on-click="onCloseRange">
+                                Cancel
+                            </button>
+                            <button class="btn btn-primary" t-on-click="onApplyRange">
+                                Apply
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </t>
+
+            <!-- KPI Cards -->
+            <div class="row g-4">
+
+                <!-- Discount Provided -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card border-0 rounded-4 p-4 text-white bg-gradient-primary kpi-card" t-on-click="openDiscountProvided" style="cursor:pointer;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-uppercase">Discount Provided</h6>
+                                <h2 class="fw-bold">
+                                    <t t-esc="state.data.discount_provided?.count || 0"/>
+                                </h2>
+                            </div>
+                            <i class="fa fa-dollar fa-2x opacity-75"/>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Total Discount Provided Orders -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card border-0 rounded-4 p-4 text-white bg-gradient-success kpi-card" t-on-click="openDiscountProvidedOrders" style="cursor:pointer;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-uppercase">Discount Provided Orders</h6>
+                                <h2 class="fw-bold">
+                                    <t t-esc="state.data.discount_provided_orders?.count"/>
+                                </h2>
+                            </div>
+                            <i class="fa fa-shopping-cart fa-2x opacity-75"/>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sales Orders in Approval Process -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card border-0 rounded-4 p-4 text-white bg-gradient-warning kpi-card" t-on-click="openApprovalInProcessOrders" style="cursor:pointer;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-uppercase">Orders in Approval Process</h6>
+                                <h2 class="fw-bold">
+                                    <t t-esc="state.data.approval_in_process_orders?.count"/>
+                                </h2>
+                            </div>
+                            <i class="fa fa-tasks fa-2x opacity-75"/>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pending Discount Amount -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card border-0 rounded-4 p-4 text-white bg-gradient-danger kpi-card" t-on-click="openApprovalInProcessDiscount" style="cursor:pointer;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-uppercase">Pending Discount Amount</h6>
+                                <h2 class="fw-bold">
+                                    <t t-esc="state.data.approval_in_process_discount?.count"/>
+                                </h2>
+                            </div>
+                            <i class="fa fa-dollar fa-2x opacity-75"/>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Charts Section -->
+            <div class="row g-4 mt-4">
+                <div class="col-lg-6">
+                    <div class="card shadow-sm p-3">
+                        <h5 class="text-center mb-3">Discount vs Salesperson</h5>
+                        <div style="height: 250px;">
+                            <canvas id="salesperson_chart"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card shadow-sm p-3">
+                        <h5 class="text-center mb-3">Top 10 Customers with Discount</h5>
+                        <div style="height: 250px;">
+                            <canvas id="customer_chart"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </t>
+</template>
